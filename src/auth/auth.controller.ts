@@ -38,6 +38,7 @@ export class AuthController {
 
     @Get('/verify-authlink')
     @RateLimit(5, 10 * 60 * 1000) // 5 requests per 10 minutes
+    
     VerifyAuthLink(
         @Query("token") token: string,
         @ClientInfoDecorator() client: ClientInfo,
