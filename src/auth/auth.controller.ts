@@ -8,15 +8,14 @@ import { RateLimit } from "src/common/decorators/ratelimit.decorator";
 
 
 @Controller('api/auth')
-export class AuthController{
+export class AuthController {
     constructor(
         private readonly authService: AuthService
-    ) {}
+    ) { }
 
     // ----------------------
 
     @Get()
-    @RateLimit(3, 60 * 1000)
     TestRequest() {
         return "Testing ROute"
     }
@@ -24,6 +23,8 @@ export class AuthController{
     // ----------------------
 
     @Post('/request-authlink')
+    @RateLimit(3, 60 * 1000) //  3 requests per 1 minute
+
     RequestAuthLink(
         @Body() dto: ReqeustLink,
         @ClientInfoDecorator() client: ClientInfo,
@@ -36,6 +37,7 @@ export class AuthController{
     }
 
     @Get('/verify-authlink')
+    @RateLimit(5, 10 * 60 * 1000) // 5 requests per 10 minutes
     VerifyAuthLink(
         @Query("token") token: string,
         @ClientInfoDecorator() client: ClientInfo,
