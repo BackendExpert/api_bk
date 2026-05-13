@@ -6,7 +6,7 @@ export type RoleDocument = Role & Document
 @Schema({ timestamps: true })
 
 export class Role {
-    @Prop({ unique: true, required: true, enum: ['super_admin', 'system_admin', 'user'] })
+    @Prop({ unique: true, required: true, enum: ['admin', 'user', 'member'] })
     role!: string
 
     @Prop({ type: [String], default: [] })

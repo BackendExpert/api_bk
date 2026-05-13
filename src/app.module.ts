@@ -6,6 +6,8 @@ import configuration from './config/configuration';
 import { DatabaseModule } from './database/database.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { AuthModule } from './auth/auth.module';
+import { APP_GUARD } from '@nestjs/core';
+import { RateLimitGuard } from './common/guard/ratelimit.guard';
 
 
 
@@ -20,6 +22,12 @@ import { AuthModule } from './auth/auth.module';
     AuthModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_GUARD,
+      useClass: RateLimitGuard
+    }
+  ],
 })
 export class AppModule { }
